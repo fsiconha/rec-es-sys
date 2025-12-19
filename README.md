@@ -28,8 +28,3 @@ Resultados de modelos → Postgres → Elasticsearch → API FastAPI
 	docker-compose up --build
 	```
 4. API disponível em `http://localhost:8000` com rotas `/health` e `/search?query=...`.
-
-## Próximos passos
-- Implementar ingestão real do Postgres para o Elasticsearch.
-- Definir mapeamento do índice no Elasticsearch conforme os campos das recomendações.
-- Adicionar testes para a API e para o pipeline de ingestão.
