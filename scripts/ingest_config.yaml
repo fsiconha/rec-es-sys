@@ -1,0 +1,38 @@
+postgres_dsn: postgresql://recsys:recsys@localhost:5432/recsys
+truncate: true
+datasets:
+  - name: top_10_recommendation
+    table: top_10_recommendation
+    file: data/top_10_recommendation.csv
+    columns:
+      - { name: cod_sazonal, type: "INTEGER", required: false }
+      - { name: cod_usuario, type: "INTEGER", required: false }
+      - { name: cod_usuario_alt, type: "INTEGER", required: false }
+      - { name: cod_produto, type: "INTEGER", required: false }
+      - { name: des_produto, type: "TEXT", required: false }
+      - { name: cod_bu, type: "TEXT", required: false }
+      - { name: qt_venda, type: "INTEGER", required: false }
+      - { name: vlr_venda_liquido, type: "NUMERIC(12,2)", required: false }
+  - name: cold_start_recommendation
+    table: cold_start_recommendation
+    file: data/cold_start_recommendation.csv
+    columns:
+      - { name: cod_sazonal, type: "INTEGER", required: false }
+      - { name: cod_usuario, type: "INTEGER", required: false }
+      - { name: cod_sku, type: "INTEGER", required: false }
+      - { name: ind_rank, type: "INTEGER", required: false }
+      - { name: cod_bu, type: "TEXT", required: false }
+      - { name: des_categoria_sku, type: "TEXT", required: false }
+      - { name: cod_marca_sku, type: "TEXT", required: false }
+      - { name: cod_pipeline_run_id, type: "TEXT", required: false }
+      - { name: dt_pipeline, type: "DATE", required: false }
+      - { name: des_linha_sku, type: "TEXT", required: false }
+  - name: cross_sell_recommendation
+    table: cross_sell_recommendation
+    file: data/cross_sell_recommendation.csv
+    columns:
+      - { name: dt_pipeline, type: "DATE", required: false }
+      - { name: cod_pipeline_run_id, type: "TEXT", required: false }
+      - { name: antecedent, type: "TEXT", required: true }
+      - { name: consequent, type: "TEXT", required: true }
+      - { name: lift, type: "REAL", required: true }
